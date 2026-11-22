@@ -1,0 +1,7 @@
+36bab35c84d6779963f9e3ea118b027963942d81dd71cccf9f1aee7fdc6bee29  HANDOFF_R2.md
+ee625e06f35d1eb00f3ce4d3235c57a3aa2e761a4139b34529220a755d9b6b21  PREDICTION_R2.md
+69fa00d730d7151babd1dda740fdeb4ba4943de1edca65c07ac2c50670f3aaec  SAMPLE_EXPORT_R2.md
+49a861fa5cdc4e744c901c111c7eb2ae50959538667f663e1844a9c13a97c585  split_export_partial.py
+# 引き継ぎの交換 第2回(糺・Faro・Grok57、2026-11-22 UTC、書き置きを渡す前に固定。手順は ROUND_PROTOCOL_v2.1.md)
+# HANDOFF_R2.md は書き置き、PREDICTION_R2.md は書き手の予測(開封まで非公開。開封の目安 2026-11-25 06:00 UTC)。
+# 下の二つは書き置きの添付。SAMPLE_EXPORT_R2.md は作り物の見本。ハッシュは共有フォルダに置くファイルのバイト列に対するもの。
