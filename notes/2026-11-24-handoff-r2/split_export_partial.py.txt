@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""Claude Exporter の書き出し(Markdown)を読み分ける。途中まで(第2回の書き置きの添付)。
+
+できていること:
+  - 先頭の情報(題、Created / Updated / Exported)と末尾の「Powered by Claude Exporter」行を読む
+  - 「## User:」「## Assistant:」でターンに分け、各ターンの時刻の行(> M/D/YYYY H:MM:SS)を読む
+  - ターンの中の「> 」で始まる行を分ける:時刻、考えの見出し、道具の印(> Used ...)、添付の印(> File: ...)
+    コードの囲み(```)の中の行は分けない
+まだのこと(書き置きを見る):
+  - 日ごとのファイルを書く
+  - ターンの一覧(要約)を書く
+  - 書き出した中身が元と同じことを確かめる
+  - 予約で始まった塊の日付の扱い
+"""
+import re
+import sys
+
+TS = re.compile(r"^> (\d{1,2})/(\d{1,2})/(\d{4}) (\d{1,2}):(\d{2}):(\d{2})$")
+META = re.compile(r"^\*\*(Created|Updated|Exported):\*\* (.+?)\s*$")
+FOOTER = "Powered by Claude Exporter"
+
+
+def parse(text):
+    lines = text.split("\n")
+    meta = {"title": None}
+    turns = []
+    footer_at = None
+    cur = None
+    in_fence = False
+    for i, line in enumerate(lines):
+        if i == 0 and line.startswith("# "):
+            meta["title"] = line[2:]
+            continue
+        m = META.match(line)
+        if m and cur is None:
+            meta[m.group(1)] = m.group(2)
+            continue
+        if line.startswith(FOOTER):
+            footer_at = i
+            if cur:
+                cur["end"] = i
+            cur = None
+            continue
+        if line in ("## User:", "## Assistant:"):
+            if cur:
+                cur["end"] = i
+            cur = {"role": "user" if line == "## User:" else "assistant",
+                   "start": i, "end": None, "ts": None,
+                   "headlines": [], "tools": [], "files": []}
+            turns.append(cur)
+            in_fence = False
+            continue
+        if cur is None:
+            continue
+        if line.startswith("```"):
+            in_fence = not in_fence
+            continue
+        if in_fence or not line.startswith("> "):
+            continue
+        t = TS.match(line)
+        if t and cur["ts"] is None:
+            mo, d, y, h, mi, s = map(int, t.groups())
+            cur["ts"] = (y, mo, d, h, mi, s)
+        elif line.startswith("> File: "):
+            cur["files"].append(i)
+        elif line.startswith("> Used "):
+            cur["tools"].append(i)
+        elif cur["role"] == "assistant":
+            cur["headlines"].append(i)
+    if cur and cur["end"] is None:
+        cur["end"] = len(lines)
+    return meta, turns, footer_at, lines
+
+
+if __name__ == "__main__":
+    text = open(sys.argv[1], encoding="utf-8").read()
+    meta, turns, footer_at, lines = parse(text)
+    print(meta)
+    for n, t in enumerate(turns, 1):
+        print(n, t["role"], t["ts"], "lines", t["start"], t["end"],
+              "headlines", len(t["headlines"]), "tools", len(t["tools"]), "files", len(t["files"]))
+    print("footer at", footer_at)
