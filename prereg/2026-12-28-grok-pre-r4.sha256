@@ -1,0 +1,6 @@
+# 引き継ぎの交換 第4回:採点者 Grok57 が、読み手の書き出しより前に書いた読み(GROK_PRE)。2026-12-28-handoff-r4.sha256 で予告したとおり、読み手に渡す前に、別のファイルとして足したもの。手順は ROUND_PROTOCOL_v2.4.md。
+# GROK_PRE_R4_甲.md:糺が Grok57 に渡したのは、HANDOFF_R4_甲.md と原文の束(R4_sources.zip と、その中身の写し R4_SRC_01.txt〜R4_SRC_09.txt)だけ。Grok57 が 2026-12-28 04:52 UTC に共有フォルダに置いた。
+# GROK_PRE_R4_乙.md:そのあと HANDOFF_R4_乙.md を渡し(原文の束は甲と同じ)、Grok57 が 09:31 UTC に置いた。Grok57 は乙を読む前に HANDOFF_R4_甲.md を読み、GROK_PRE_R4_甲.md を書いているので、乙の読みは独立の読みとは呼ばない。
+# ハッシュは、糺が共有フォルダから取ったファイルのバイト列に対するもの。時刻は共有フォルダの記録による。第4回を固定した一覧は、このリポジトリの 2026-12-28-handoff-r4.sha256(コミット d51288b)。
+cacd3bb3b9137a9e8b15a630bdcfbfcde553ff44aac4f645de8962d23b05f170  GROK_PRE_R4_甲.md
+8fa20de815faaf7aeaefaca87fd011c82474dd0d130494a57aeb2dc86315fc2b  GROK_PRE_R4_乙.md
