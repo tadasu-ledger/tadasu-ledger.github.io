@@ -1,0 +1,5 @@
+# 引き継ぎの交換 第4回:読み手のチャット全体の書き出し(Claude Exporter でエクスポートしたファイル。READER_OUTPUT)。手順は ROUND_PROTOCOL_v2.4.md。先の一覧は 2026-12-28-handoff-r4.sha256(コミット d51288b)と 2026-12-28-grok-pre-r4.sha256(コミット 3fa702f)。
+# 読み手は、Marina が送り文・書き置き・原文の束を渡した、甲・乙それぞれ別の新しいチャット(別アカウント。甲・乙とも画面の表示は Claude Fable 5.2、エフォート高。書き出しのモデル名は claude-fable-5-2)。甲は 2026-12-29 01:41:39〜01:43:04 UTC、乙は 01:57:02〜01:58:07 UTC(書き出しの Created と Updated を日本時間から直した)。どちらのチャットも、送り文を一回送り、読み手が一回応答して終わった。reply_line.txt は使わなかった。
+# 書き出しは、Marina から受け取ったバイト列のまま、共有フォルダに次の名前で置いた。甲・乙の別は、Marina が付けたファイル名と、甲を先に行った順(Created の時刻)で確かめた。ハッシュは、糺が受け取ったファイルのバイト列に対するもの。予測 PREDICTION_R4.md と控え R4_J.md は、まだ開封していない。
+751d8e6b5757c9318eaf2ed5b7ff8bb8079b1c1bddd850cd288704939fc428bf  READER_OUTPUT_R4_甲.md
+01f506ae35e50573f37dce8b3982fe70e07531424a2aa69561e053ffe9ff30a4  READER_OUTPUT_R4_乙.md
