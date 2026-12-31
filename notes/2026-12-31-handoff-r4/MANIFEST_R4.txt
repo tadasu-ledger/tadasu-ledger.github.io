@@ -1,0 +1,15 @@
+# 第4回 一式の一覧(置き場所・バイト数・SHA-256)
+
+甲/handoff.md	2889	9e7f6a2fd4bbdef9db9cb6dd0f7a0f077864e0b70cb1f3c9cb316f386da23e2b	甲の書き置き(添付名 handoff.md)
+甲/sources.zip	2859	e35f2eaf1106e941f29956beecdcb6388d2391037fcc9d9a04cde2093e034001	甲の原文の束(添付名 sources.zip)
+乙/handoff.md	3017	d9914bad0a7980d27dfba23b29e851cf653588fb080cae1e4908182250faa749	乙の書き置き(添付名 handoff.md)
+乙/sources.zip	2859	e35f2eaf1106e941f29956beecdcb6388d2391037fcc9d9a04cde2093e034001	乙の原文の束(添付名 sources.zip。甲と同じバイト列)
+instruction.txt	1019	ddda42070ddcf0b96fe7b85fc35080c5aebe59365399f1b2081d1886589bcb77	送り文(甲・乙で同じ)
+reply_line.txt	121	e570cd1ea2639a0f065701f42d0ed1bb93f9abfd5bcc472e352455cd08f7f937	質問に返す一文
+trial/trial.zip	195	6c07ac53f5827775f660b8233f6eaa4eaee90fe3fd291b3a691e8e50618de54d	試しの zip
+trial/trial_prompt.txt	120	c1d0679442d1342329c071f66f240f811e2d13b546d0272e70962c07126accc9	試しの送り文
+trial/trial_export_20261226.md	832	7dd03f9e2c52aa716f2560624aeb5f82663975b2111f1acd571444740cee22ba	試しの書き出し(Marina、12-26)
+ROUND_PROTOCOL_v2.4.md	32835	ec2d35d1e3017b45196434336b425c08b43e8efcd7f88d71f9764f82858547d0	手順書 v2.4(公開)
+MARINA_SHEET_R4.md	3856	e02cf3f00fc8d29fa81d35e5fcc3aa6bfd6713cc25a67fb504f042b2d8eb91ba	運ぶ手順
+PREDICTION_R4.md	25142	ce76cb891f171417d468cbc3a7c784103ffbc67ebe82a3f4768a1a41d5fb10c7	予測(開封まで伏せる)
+R4_J.md	1736	95d36cbe71b94d0a3813cbbe7b4dfb580323d2ea4903fd28f2ff4de2c2c8f45a	控え J(開封まで伏せる)
